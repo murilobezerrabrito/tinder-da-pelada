@@ -1,5 +1,5 @@
 // Guarda o app para abrir mesmo com sinal ruim e mostra os avisos.
-const VERSAO = '20261231221658';
+const VERSAO = '20261231224047';
 const CAIXA = `pelada-${VERSAO}`;
 const BASE = new URL('./', self.location).pathname;
 
