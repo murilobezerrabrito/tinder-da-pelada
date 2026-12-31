@@ -35,6 +35,14 @@
     </style>
   <link rel="icon" href="/tinder-da-pelada/favicon.ico"/></head>
   <body>
+    <script>
+      // Link do e-mail "Esqueci a senha": guarda a chave só nesta aba e a tira do endereço e do histórico antes de o app abrir.
+      (function () {
+        var veio = location.hash.slice(1) || location.search.slice(1);
+        if (!/(^|&)(type=recovery|error_code=[^&]+)(&|$)/.test(veio)) return;
+        sessionStorage.setItem('link-senha', veio); history.replaceState(null, '', '/tinder-da-pelada/nova-senha');
+      })();
+    </script>
     <noscript>Ative o JavaScript do navegador para usar o Tinder da Pelada.</noscript>
     <div id="root"><div id="abertura"><img src="/tinder-da-pelada/icone-192.png" alt="" /></div></div>
     <script>
@@ -42,6 +50,6 @@
         window.addEventListener('load', function () { navigator.serviceWorker.register('/tinder-da-pelada/sw.js').catch(function () {}); });
       }
     </script>
-  <script src="/tinder-da-pelada/_expo/static/js/web/__expo-metro-runtime-a75cbb0a3bb0b930e7b6db73a09a7b53.js" defer></script><script src="/tinder-da-pelada/_expo/static/js/web/__common-2b9c5274f60a1f4c92aee7507337c19f.js" defer></script><script src="/tinder-da-pelada/_expo/static/js/web/entry-953957a3960b1c2d780763dc04e671be.js" defer></script>
+  <script src="/tinder-da-pelada/_expo/static/js/web/__expo-metro-runtime-a75cbb0a3bb0b930e7b6db73a09a7b53.js" defer></script><script src="/tinder-da-pelada/_expo/static/js/web/__common-4357ab38439821ee56eedec07faa1a65.js" defer></script><script src="/tinder-da-pelada/_expo/static/js/web/entry-f088b0f23fd09dc501f288f933beb683.js" defer></script>
 </body>
 </html>
